@@ -1,110 +1,200 @@
-A3-Foundations of Machine learning(FoML)
+# Mini-ML Library & Custom Autograd Engine
 
-Name: Himani
-Roll NO: AI24BTECH11011
-Course code: AI2000
+A lightweight machine learning library built from scratch in Python, inspired by **Scikit-Learn** and **PyTorch**. The project includes reusable preprocessing utilities, classical machine learning algorithms, a reverse-mode automatic differentiation engine, and a minimal neural network framework capable of training models on real-world datasets.
 
-data/  -> this is empty , put spambase, fashion-mist_test.csv and fashion-mist_test here
-my_ml_lib/  
-│   The complete Python package containing all implemented modules:  
-│   ├── datasets/          → Data loading utilities  
-│   ├── linear_models/     → Logistic Regression, LDA, etc. 
-                              • Added LogisticRegressionSGD in /classification/._logistic.py for stochastic gradient descent-based training.  
-│   ├── model_selection/   → Train-test-validation splitting  
-│   ├── naive_bayes/       → Naive Bayes classifiers  
-│   ├── preprocessing/     → Polynomial and Gaussian feature transformers  
-│   └── nn/                → Custom neural network framework (autograd, modules, optimizers)  
+## Features
 
-saved_models/  
-│   Contains the saved best-performing model file:  
-│   └── best_mlp.npz  
+- Modular machine learning library with a Scikit-Learn-style API
+- Logistic Regression (IRLS and SGD implementations)
+- StandardScaler, Polynomial Features, and Gaussian Basis Features
+- Train/Validation/Test splitting and K-Fold Cross Validation
+- Reverse-mode Automatic Differentiation (Autograd)
+- Neural network framework with:
+  - Linear layers
+  - ReLU
+  - Sigmoid
+  - Sequential container
+  - Cross Entropy Loss
+  - SGD Optimizer
+- Computation graph visualization using Graphviz
+- Model serialization and loading
+- Experiments on the Spambase and Fashion-MNIST datasets
 
-run_spam_experiment.py  
-│   code for Question 3 (Spambase experiment).  
-│   Run this script directly to reproduce the spam classification results.  
+---
 
-visualize.py  
-│   code for Question 4 — generates and saves the computational graph visualization as  
-│   example_computational_graph.png.  
+## Project Structure
 
-train_model.py  
-│   code for Question 5 (Fashion-MNIST).  
-│   Implements and compares five models:  
-│   - OvR Logistic Regression  
-│   - Softmax Regression (Raw NN)  
-│   - Softmax + Polynomial (skipped for high dimensionality)  
-│   - Softmax + Gaussian (RBF)  
-│   - MLP (1 hidden layer)  
-│  
-│   This is the CLI version (Option B). 
-│   Additionally, it saves:  
-│   - Loss curves for each NN model (.pkl files)  
-│   - The best MLP model weights in saved_models/best_mlp.npz.
+```
+mini_ml_library/
+│
+├── data/
+│   ├── spambase.data
+│   ├── fashion-mnist_train.csv
+│   └── fashion-mnist_test.csv
+│
+├── my_ml_lib/
+│   ├── datasets/
+│   ├── linear_models/
+│   ├── model_selection/
+│   ├── naive_bayes/
+│   ├── preprocessing/
+│   └── nn/
+│
+├── saved_models/
+│   └── best_mlp.npz
+│
+├── run_spam_experiment.py
+├── train_model.py
+├── visualize.py
+├── plot_losses.py
+├── create_best_model.py
+└── README.md
+```
 
-plot_losses.py
-| generates final loss plot
+---
 
-create_best_model.py
-| A helper script that defines and initializes the best model architecture (MLP) for loading the saved weights.
+## Installation
 
+Clone the repository
 
-How to run:
+```bash
+git clone https://github.com/<your-username>/MiniML-Library.git
+cd MiniML-Library
+```
 
-Prerequisites:
+Install dependencies
 
+```bash
 pip install numpy matplotlib graphviz
+```
 
-You also need to install Graphviz and ensure its dot executable is available in your system PATH.
+Install **Graphviz** separately and ensure the `dot` executable is available in your system PATH.
 
-Q3: Spambase Experiment
-    
-    python run_spam_experiments.py
+---
 
-Q4: Visualization
+## Dataset
 
-    python visualize.py
-This will create example_computational_graph.png
+Place the following files inside the `data/` directory:
 
-Q5: Capstone Showdown
-    
-    COMMAND LINE ARGUMENTS:
+```
+spambase.data
+fashion-mnist_train.csv
+fashion-mnist_test.csv
+```
 
+---
 
-   The train_model.py script can be run with several customizable parameters.  
-   tHIS is the full list of available command-line arguments:
+## Running the Project
 
-| Argument      | Type| Default | Description |
-|---------------|-----|---------|--------------|
-| --model       | str | "all" | Models to run. Options: 'all' or comma-separated list of model IDs (1,2,3,4,5). <br> → 1=OvR Logistic, 2=Softmax, 3=Poly, 4=Gaussian (RBF), 5=MLP. |
-| --epochs      | int | 20    | Number of training epochs. |
-| --batch-size  | int | 64    | Mini-batch size for training. |
-| --lr          |float| 0.05   | Learning rate for optimizers. |
-| --hidden      | int | 128   | Hidden layer size for the MLP model. |
-| --rbf-centers | int | 784   | Number of centers used for RBF (Gaussian) features. |
-| --data-folder | str | path to 'data/' folder | Path to the folder containing Fashion-MNIST and Spambase datasets. |
+### Spam Classification
 
+```bash
+python run_spam_experiment.py
+```
 
+Runs Logistic Regression experiments on the Spambase dataset with feature scaling and cross-validation.
 
+---
 
-| ID | Model | Description |
-|----|--------|-------------|
-| 1 | OvR Logistic Regression | One-vs-Rest binary classifiers (10 total). |
-| 2 | Softmax Regression | Single-layer neural network with softmax output. |
-| 3 | Poly (degree=2) | Polynomial feature expansion (skipped by default). |
-| 4 | Softmax + Gaussian (RBF) | RBF features followed by a linear classifier. |
-| 5 | MLP (1 Hidden Layer) | Multilayer Perceptron with ReLU activation. |
+### Computation Graph Visualization
 
+```bash
+python visualize.py
+```
 
-For loss curve: python plot_losses.py
+Generates
 
-Best Model Architecture:
+```
+example_computational_graph.png
+```
 
-Best Model: MLP with layers [784, 128, ReLU, 10]
-- Input: 784 (flattened Fashion-MNIST image)  
-- Hidden Layer: 128 units  
-- Activation: ReLU  
-- Output: 10 (one per class)
+showing the computation graph built by the custom autograd engine.
 
-This model was implemented using the custom Autograd framework and trained with SGD (lr = 0.1, batch = 64, epochs = 20).
-It achieved the highest validation and test accuracy across all experiments.
-The exact architecture is defined in create_best_model.py within the initialize_best_model() function and matches the weights saved in saved_models/best_model.npz.
+---
+
+### Fashion-MNIST Experiments
+
+```bash
+python train_model.py
+```
+
+Supported models:
+
+| ID | Model |
+|----|-----------------------------|
+| 1 | OvR Logistic Regression |
+| 2 | Softmax Regression |
+| 3 | Softmax + Polynomial Features |
+| 4 | Softmax + Gaussian (RBF) Features |
+| 5 | Multi-Layer Perceptron |
+
+---
+
+## Command Line Arguments
+
+| Argument | Default | Description |
+|-----------|---------|-------------|
+| `--model` | `all` | Models to train (`1-5` or `all`) |
+| `--epochs` | `20` | Number of training epochs |
+| `--batch-size` | `64` | Mini-batch size |
+| `--lr` | `0.05` | Learning rate |
+| `--hidden` | `128` | Hidden layer size for MLP |
+| `--rbf-centers` | `784` | Number of Gaussian centers |
+| `--data-folder` | `data/` | Dataset directory |
+
+Example:
+
+```bash
+python train_model.py --model 5 --epochs 30 --lr 0.01
+```
+
+---
+
+## Best Performing Model
+
+**Architecture**
+
+```
+Input (784)
+      ↓
+Linear (784 → 128)
+      ↓
+ReLU
+      ↓
+Linear (128 → 10)
+```
+
+Training Configuration
+
+- Optimizer: SGD
+- Learning Rate: 0.1
+- Batch Size: 64
+- Epochs: 20
+
+The trained model weights are available in
+
+```
+saved_models/best_mlp.npz
+```
+
+---
+
+## Technologies Used
+
+- Python
+- NumPy
+- Matplotlib
+- Graphviz
+
+---
+
+## Future Improvements
+
+- Additional optimizers (Adam, RMSProp)
+- Convolutional Neural Networks
+- Dropout and Batch Normalization
+- More classical ML algorithms
+- GPU acceleration
+- Additional datasets
+
+---
